@@ -247,7 +247,7 @@ However, ordering can be customized by using `orderBy` method.
 
 ```typescript
 import {
-  from, sum, OrderKeyword, tableField
+  from, sum, OrderKeyword
 } from "@squashql/squashql-js"
 import {myTable} from "./table"
 
@@ -256,7 +256,7 @@ const q = from(myTable._name)
                 [myTable.col1, myTable.col2],
                 [],
                 [sum("alias1", myTable.col3)])
-        .orderBy(tableField(myTable.col2), OrderKeyword.ASC)
+        .orderBy(myTable.col2, OrderKeyword.ASC)
         .build()
 ```
 

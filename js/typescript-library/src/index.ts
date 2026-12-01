@@ -27,6 +27,7 @@ export {
   avg,
   count,
   countDistinct,
+  anyValue,
   sumIf,
   minIf,
   maxIf,
@@ -42,6 +43,7 @@ export {
   decimal,
   comparisonMeasureWithPeriod,
   comparisonMeasureWithinSameGroup,
+  comparisonMeasureWithinSameGroupInOrder,
   comparisonMeasureWithParent,
   comparisonMeasureWithGrandTotalAlongAncestors,
   comparisonMeasureWithGrandTotal,
@@ -56,7 +58,7 @@ export {
 
 export {
   Condition, ConditionType,
-  eq, neq, lt, le, gt, ge, _in, like, isNull, isNotNull,
+  eq, neq, lt, le, gt, ge, _in, notIn, like, contains, isNull, isNotNull,
   and, or, not,
   all, any, criterion, criterion_, havingCriterion,
   SingleValueCondition
@@ -79,7 +81,7 @@ export {
 } from './querier'
 
 export {
-  PivotConfig, PivotTableQuery
+  PivotConfig, PivotTableQuery, PivotTableQueryMerge
 } from './pivotTableQuery'
 
 export {
