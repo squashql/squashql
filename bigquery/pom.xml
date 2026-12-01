@@ -106,7 +106,11 @@
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
             <configuration>
-              <skipTests>true</skipTests>
+              <!-- Tests in io.squashql.query run against a real BigQuery project and need the service
+                   account key: they only run with -Pbigquery-test. The other tests are plain unit tests. -->
+              <excludes>
+                <exclude>io/squashql/query/**</exclude>
+              </excludes>
             </configuration>
           </plugin>
         </plugins>
