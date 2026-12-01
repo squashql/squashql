@@ -111,6 +111,8 @@ jobs:
           cache: 'maven'
       - name: Build with Maven
         run: mvn -pl :squashql-bigquery -am clean install --no-transfer-progress -DskipTests
+      - name: Run bigquery unit tests
+        run: mvn -pl :squashql-bigquery --no-transfer-progress test
 
   snowflake:
     runs-on: ubuntu-latest
