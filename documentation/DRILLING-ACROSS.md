@@ -9,9 +9,9 @@ the results. Let's see various examples to learn how SquashQL does it.
 The API supports joining N query results. 
 
 ```typescript
-const query1 = Query.from("table1").select(...)
-const query2 = Query.from("table2").select(...)
-const query3 = Query.from("table3").select(...)
+const query1 = from("table1").select(...).build()
+const query2 = from("table2").select(...).build()
+const query3 = from("table3").select(...).build()
 
 const queryMerge = new QueryMerge(query1)
         .join(query2, JoinType.LEFT)
@@ -224,7 +224,7 @@ const queryReturnWithReason = from(returnTable._name)
         .rollup([returnTable.product, returnTable.reason])
         .build()
 
-querier.executeQuery(new QueryMerge(queryShipment, queryReturnWithReason, JoinType.FULL))
+querier.executeQuery(new QueryMerge(queryShipment).join(queryReturnWithReason, JoinType.FULL))
         .then(result => console.log(result))
 ```
 
@@ -274,7 +274,7 @@ const pivotConfig: PivotConfig = {
   columns: [returnTable.reason]
 }
 
-querier.executePivotQuery(new QueryMerge(queryShipment, queryReturnWithReason, JoinType.FULL), pivotConfig)
+querier.executePivotQuery(new QueryMerge(queryShipment).join(queryReturnWithReason, JoinType.FULL), pivotConfig)
         .then(result => console.log(result))
 ```
 
@@ -282,7 +282,7 @@ Note `QueryMerge#minify` attribute is set to true by default. It indicates if co
 values should be returned or not in the final result. If set to false:
 
 ```typescript
-const queryMerge = new QueryMerge(queryShipment, queryReturnWithReason, JoinType.FULL)
+const queryMerge = new QueryMerge(queryShipment).join(queryReturnWithReason, JoinType.FULL)
 queryMerge.minify = false
 ```
 
