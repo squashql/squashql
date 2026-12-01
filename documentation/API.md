@@ -1,6 +1,6 @@
 # API
 
-This is a quick introduction to SquashQL API. For an in-depth documentation, please refer to the [Typescript API Handbook](documentation/QUERY.md).
+This is a quick introduction to SquashQL API. For an in-depth documentation, please refer to the [Typescript API Handbook](QUERY.md).
 
 ## Regular query
 
@@ -158,7 +158,7 @@ querier.executeQuery(new QueryMerge(myFirstQuery, mySecondQuery)).then(response 
 
 Note the result of `QueryMerge` can also be displayed as a pivot table by using `querier.executePivotQuery()`. 
 
-Full documentation of [Drilling across in the dedicated page](./documentation/DRILLING-ACROSS.md).
+Full documentation of [Drilling across in the dedicated page](DRILLING-ACROSS.md).
 
 ## Minify
 
@@ -187,7 +187,7 @@ SquashQL helps you to execute multi-dimensional queries compatible with several 
 
 Once the query is received by SquashQL server, it is analyzed and broken down into one or multiple *elementary*
 queries that can be executed by the underlying database. Before sending those queries for execution, SquashQL first looks
-into its query cache (see [CaffeineQueryCache](https://github.com/squashql/squashql/blob/main/core/src/main/java/io/squashql/query/CaffeineQueryCache.java))
+into its query cache (see [CaffeineQueryCache](https://github.com/squashql/squashql/blob/main/core/src/main/java/io/squashql/query/cache/CaffeineQueryCache.java))
 to see if the result of each *elementary* query exist. If it does, the result is returned immediately. If it does not,
 the elementary query is translated into compatible SQL statement, sent and executed by the database.
 The intermediary results are cached into SquashQL query cache for future reuse and used to compute the final query result. 

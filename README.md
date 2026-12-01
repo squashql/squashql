@@ -138,7 +138,7 @@ to enhance data visualization and help analysis.
 
 👉 https://jsfiddle.net/azeq/r1xfqt89/
 
-[More](https://github.com/squashql/squashql/blob/main/documentation/QUERY.md#joining-on-virtual-created-on-the-fly-at-query-time)
+[More](https://github.com/squashql/squashql/blob/main/documentation/QUERY.md#joining-on-virtual-table-created-on-the-fly-at-query-time)
 
 ### Comparison or hierarchical measures
 
